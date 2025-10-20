@@ -181,7 +181,7 @@ func (r *ItemRepository) UpdateItem(ctx context.Context, item *entity.Item) erro
 		WHERE id = ?
 	`
 
-	_, err := r.SqlHandler.Conn.ExecContext(ctx, query,
+	_, err := r.SqlHandler.Execute(ctx, query,
 		item.Name,
 		item.Brand,
 		item.PurchasePrice,
