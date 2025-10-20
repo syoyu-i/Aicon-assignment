@@ -114,7 +114,7 @@ func (r *ItemRepository) UpdateItem(ctx context.Context, item *entity.Item) erro
 		SET name = ?, brand = ?, purchase_price = ?, updated_at = ?
 		WHERE id = ?
 	`
-	_, err := r.db.ExecContext(ctx, query, item.Name, item.Brand, item.PurchasePrice, item.UpdatedAt, item.ID)
+	_, err := r.SqlHandler.Conn.ExecContext(ctx, query, item.Name, item.Brand, item.PurchasePrice, item.UpdatedAt, item.ID)
 	return err
 }
 
