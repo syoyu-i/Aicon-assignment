@@ -39,7 +39,7 @@ func (u *itemUsecase) UpdateItem(ctx context.Context, id int64, name *string, br
 		item.Brand = *brand
 	}
 	if purchasePrice != nil {
-		item.PurchasePrice = *purchasePrice
+		item.PurchasePrice = int(*purchasePrice)
 	}
 
 	// 更新日時を現在時刻に
