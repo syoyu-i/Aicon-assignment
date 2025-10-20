@@ -17,6 +17,10 @@ type MockItemRepository struct {
 	mock.Mock
 }
 
+func (m *MockItemRepository) UpdateItem(ctx context.Context, item *entity.Item) error {
+	return nil
+}
+
 func (m *MockItemRepository) FindAll(ctx context.Context) ([]*entity.Item, error) {
 	args := m.Called(ctx)
 	return args.Get(0).([]*entity.Item), args.Error(1)

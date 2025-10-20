@@ -1,4 +1,4 @@
-package controller_test
+package items_test
 
 import (
 	"bytes"
@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"Aicon-assignment/internal/domain/entity"
-	"Aicon-assignment/internal/interfaces/controller"
+	"Aicon-assignment/internal/interfaces/items"
 	"Aicon-assignment/internal/usecase"
 
 	"github.com/labstack/echo/v4"
