@@ -3,6 +3,7 @@ package usecase
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"Aicon-assignment/internal/domain/entity"
 	domainErrors "Aicon-assignment/internal/domain/errors"
@@ -24,8 +25,8 @@ type CreateItemInput struct {
 	PurchaseDate  string `json:"purchase_date"`
 }
 
-func (u *ItemUsecase) UpdateItem(ctx context.Context, id int64, name *string, brand *string, purchasePrice *int64) (*entity.Item, error) {
-	item, err := u.repo.GetItemByID(ctx, id)
+func (u *itemUsecase) UpdateItem(ctx context.Context, id int64, name *string, brand *string, purchasePrice *int64) (*entity.Item, error) {
+	item, err := u.itemRepo.FindByID(ctx, id)
 	if err != nil {
 		return nil, err
 	}
@@ -44,7 +45,7 @@ func (u *ItemUsecase) UpdateItem(ctx context.Context, id int64, name *string, br
 	// 更新日時を現在時刻に
 	item.UpdatedAt = time.Now()
 
-	if err := u.repo.UpdateItem(ctx, item); err != nil {
+	if err := u.itemRepo.UpdateItem(ctx, item); err != nil {
 		return nil, err
 	}
 
