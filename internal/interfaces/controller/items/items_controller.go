@@ -150,3 +150,46 @@ func validateCreateItemInput(input usecase.CreateItemInput) []string {
 
 	return errs
 }
+
+func (h *ItemHandler) UpdateItem(c echo.Context) error {
+	idStr := c.Param("id")
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, ErrorResponse{
+			Error: "invalid item ID",
+		})
+	}
+
+	// PATCH対象フィールド（すべて任意）
+	var input struct {
+		Name          *string `json:"name"`
+		Brand         *string `json:"brand"`
+		PurchasePrice *int64  `json:"purchase_price"`
+	}
+	if err := c.Bind(&input); err != nil {
+		return c.JSON(http.StatusBadRequest, ErrorResponse{
+			Error: "invalid request format",
+		})
+	}
+
+	// Usecaseに処理を依頼
+	updatedItem, err := h.itemUsecase.UpdateItem(c.Request().Context(), id, input.Name, input.Brand, input.PurchasePrice)
+	if err != nil {
+		if domainErrors.IsNotFoundError(err) {
+			return c.JSON(http.StatusNotFound, ErrorResponse{
+				Error: "item not found",
+			})
+		}
+		if domainErrors.IsValidationError(err) {
+			return c.JSON(http.StatusBadRequest, ErrorResponse{
+				Error:   "validation failed",
+				Details: []string{err.Error()},
+			})
+		}
+		return c.JSON(http.StatusInternalServerError, ErrorResponse{
+			Error: "failed to update item",
+		})
+	}
+
+	return c.JSON(http.StatusOK, updatedItem)
+}

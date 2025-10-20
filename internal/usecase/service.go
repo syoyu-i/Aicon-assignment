@@ -24,6 +24,34 @@ type CreateItemInput struct {
 	PurchaseDate  string `json:"purchase_date"`
 }
 
+func (u *ItemUsecase) UpdateItem(ctx context.Context, id int64, name *string, brand *string, purchasePrice *int64) (*entity.Item, error) {
+	item, err := u.repo.GetItemByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+
+	// 更新フィールドのみ上書き
+	if name != nil {
+		item.Name = *name
+	}
+	if brand != nil {
+		item.Brand = *brand
+	}
+	if purchasePrice != nil {
+		item.PurchasePrice = *purchasePrice
+	}
+
+	// 更新日時を現在時刻に
+	item.UpdatedAt = time.Now()
+
+	if err := u.repo.UpdateItem(ctx, item); err != nil {
+		return nil, err
+	}
+
+	return item, nil
+}
+
+
 type CategorySummary struct {
 	Categories map[string]int `json:"categories"`
 	Total      int            `json:"total"`
