@@ -15,7 +15,7 @@ type ItemUsecase interface {
 	CreateItem(ctx context.Context, input CreateItemInput) (*entity.Item, error)
 	DeleteItem(ctx context.Context, id int64) error
 	GetCategorySummary(ctx context.Context) (*CategorySummary, error)
-	UpdateItem(ctx context.Context, item *entity.Item) error
+	UpdateItem(ctx context.Context, id int64, name *string, brand *string, purchasePrice *int64) (*entity.Item, error)
 
 }
 
