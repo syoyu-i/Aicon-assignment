@@ -108,16 +108,6 @@ func (r *ItemRepository) Delete(ctx context.Context, id int64) error {
 	return nil
 }
 
-func (r *ItemRepository) UpdateItem(ctx context.Context, item *entity.Item) error {
-	query := `
-		UPDATE items
-		SET name = ?, brand = ?, purchase_price = ?, updated_at = ?
-		WHERE id = ?
-	`
-	_, err := r.SqlHandler.ExecContext(ctx, query, item.Name, item.Brand, item.PurchasePrice, item.UpdatedAt, item.ID)
-	return err
-}
-
 
 func (r *ItemRepository) GetSummaryByCategory(ctx context.Context) (map[string]int, error) {
 	query := `
@@ -191,7 +181,7 @@ func (r *ItemRepository) UpdateItem(ctx context.Context, item *entity.Item) erro
 		WHERE id = ?
 	`
 
-	_, err := r.SqlHandler.ExecContext(ctx, query,
+	_, err := r.SqlHandler.Conn.ExecContext(ctx, query,
 		item.Name,
 		item.Brand,
 		item.PurchasePrice,
